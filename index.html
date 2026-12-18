@@ -1086,10 +1086,10 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/service/ant">Ant</a><a href="#/service/rodent">Rat &amp; Rodent</a><a href="#/service/general">General Pest</a><a href="#/services">All services</a>
 </nav>
 <p><a class="btn" href="#/quote">Book now</a></p>
-<p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix · If this screen stays, tap reload below.</p>
+<p class="versionstamp">Version 19 Dec, 1:23 AM email OTP · If this screen stays, tap reload below.</p>
 <p><button type="button" class="reloadbtn" onclick="location.reload()">Reload page</button></p>
 </div></main>
-<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix</p></div></noscript>
+<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 19 Dec, 1:23 AM email OTP</p></div></noscript>
 <a class="cartbar" id="cartbar" href="#/checkout" hidden><span id="cartbar-text">1 item added</span><span>View cart →</span></a>
 <nav class="tabbar" aria-label="Main tabs">
 <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
@@ -1104,7 +1104,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <div><h3>Services</h3><p><a href="#/services">All pest control services</a><br><a href="#/service/cockroach">Cockroach control</a><br><a href="#/service/termite-post">Termite treatment</a><br><a href="#/service/bed-bug">Bed bug control</a><br><a href="#/service/rodent">Rat &amp; rodent control</a><br><a href="#/service/amc-home">Annual maintenance</a></p></div>
 <div><h3>Company</h3><p><a href="#/team">Our team</a><br><a href="#/safety">Safety &amp; licensing</a><br><a href="#/faq">FAQ</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/permissions">Permissions</a><br><a href="#/launch">Production &amp; launch plan</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bengaluru" target="_blank" rel="noopener">Bengaluru service area on Maps ↗</a></p></div>
 </div>
-<p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
+<p class="versionstamp">Version 19 Dec, 1:23 AM email OTP &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
 <p style="font-size:13px;opacity:.85">MapelShield does not promise guaranteed pest elimination or universal chemical safety. Treatment suitability, product choice, re-entry time and follow-up eligibility are confirmed by the treating professional for your premises. Licence, GSTIN, address and contact details will be published here once issued — nothing on this page invents them.</p>
 </div></footer>
 <div id="toast"></div>
@@ -4042,6 +4042,48 @@ function bindHome(){
   ov.addEventListener("play",function(){if(pb)pb.hidden=true;});
  }
 }
+/* Email OTP: backend Worker URL. Empty until the Worker is deployed
+   and Gmail secrets are set by the owner in Cloudflare. No secret
+   ever lives in this page. */
+var OTP_API_URL="";
+function otpSectionHTML(u){
+ if(!u.email)return "";
+ if(u.emailVerified)return '<p class="mut" style="font-size:13.5px;margin-top:8px">Email verified ✓</p>';
+ return '<div style="margin-top:14px;border-top:1px solid #eee;padding-top:14px"><h3 style="margin:0 0 6px">Verify your email</h3>'+
+ '<p class="mut" style="font-size:13.5px;margin:0 0 10px">We will email a 6-digit code to '+esc(u.email)+'. The code expires in 5 minutes.</p>'+
+ '<button class="btn small" type="button" id="otpsend">Send code</button> '+
+ '<span id="otptimer" class="mut" style="font-size:13.5px"></span>'+
+ '<div id="otpentry" hidden style="margin-top:12px"><label>6-digit code</label>'+
+ '<input id="otpcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">'+
+ '<button class="btn small" type="button" id="otpverify" style="margin-top:10px">Verify code</button></div>'+
+ '<div id="otpmsg" aria-live="polite"></div></div>';
+}
+function bindOtp(){
+ var u=currentUser();if(!u)return;
+ var send=$("#otpsend"),verify=$("#otpverify");
+ function msg(t){var el=$("#otpmsg");if(el)el.innerHTML='<div class="authmsg" role="alert">'+esc(t)+'</div>';toast(t)}
+ if(send)send.onclick=function(){
+  if(!OTP_API_URL){msg("Email OTP backend is not connected yet. Your account works with your password meanwhile.");return}
+  send.disabled=true;
+  fetch(OTP_API_URL+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email})})
+  .then(function(r){return r.json()}).then(function(d){
+   if(d.ok){var e=$("#otpentry");if(e)e.hidden=false;msg("Code sent to "+u.email+". It expires in 5 minutes.");
+    var left=60,t=$("#otptimer");
+    var iv=setInterval(function(){left--;if(t)t.textContent=left>0?"Resend in "+left+"s":"";if(left<=0){clearInterval(iv);send.disabled=false}},1000);
+   }else{send.disabled=false;msg(d.message||"Could not send the code. Please try again.")}
+  }).catch(function(){send.disabled=false;msg("Could not reach the OTP service. Check your connection and try again.")});
+ };
+ if(verify)verify.onclick=function(){
+  var code=String(($("#otpcode")||{}).value||"").trim();
+  if(!/^\d{6}$/.test(code)){msg("Enter the 6-digit code from your email.");return}
+  verify.disabled=true;
+  fetch(OTP_API_URL+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email,code:code})})
+  .then(function(r){return r.json()}).then(function(d){
+   if(d.ok&&d.verified){u.emailVerified=true;lsSave();toast("Email verified");render(true)}
+   else{verify.disabled=false;msg(d.message||"Wrong or expired code. Please try again.")}
+  }).catch(function(){verify.disabled=false;msg("Could not reach the OTP service. Please try again.")});
+ };
+}
 function authCardHTML(){
  var create=state.authMode==="create", method=state.authMethod;
  var idField=method==="email"
@@ -4063,7 +4105,7 @@ function authCardHTML(){
  '<label>Password'+(create?" (minimum 6 characters)":"")+'</label><input name="password" type="password" autocomplete="'+(create?"new-password":"current-password")+'" placeholder="Password" required>'+
  '<div id="authmsg" aria-live="polite"></div>'+
  '<button class="btn" style="width:100%;margin-top:14px" type="submit">'+(create?"Create account":"Log in")+'</button></form>'+
- '<p class="mut" style="font-size:13.5px;margin-top:14px">No OTP yet: SMS/email one-time codes will start when the MapelShield messaging backend is connected — we will not pretend an OTP was sent. Until then, sign in with your password. Your account is stored only on this device (in this browser) until the backend is connected, so it will not work on another phone yet.</p></div>';
+ '<p class="mut" style="font-size:13.5px;margin-top:14px">After creating your account, verify your email with a 6-digit code from the Account page. If the OTP service is not connected yet, the page will say so honestly — we will not pretend a code was sent. Your account is stored only on this device (in this browser) until the backend is connected, so it will not work on another phone yet.</p></div>';
 }
 function profileHTML(u){
  var mine=myBookings(), myRatings=state.ratings.filter(function(r){return r.accountId===u.id});
@@ -4073,7 +4115,7 @@ function profileHTML(u){
  '<p class="mut" style="margin:4px 0 0">'+(u.email?esc(u.email):"No email added")+'<br>'+(u.phone?"+91 "+esc(u.phone):"No phone number added")+
  (u.createdAt?'<br>Account created '+esc(new Date(u.createdAt).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})):"")+'</p></div></div>'+
  '<p class="mut" style="font-size:13.5px;margin-top:12px">Signed in on this device. Account details are stored only on this device until the MapelShield backend is connected.</p>'+
- '<button class="btn small alt" type="button" id="logoutbtn">Log out</button></div>'+
+ '<button class="btn small alt" type="button" id="logoutbtn">Log out</button>'+otpSectionHTML(u)+'</div>'+
  '<div class="card" style="margin:16px 0"><h3>Edit profile</h3><form id="profileform" novalidate>'+
  '<label>Name</label><input name="name" autocomplete="name" value="'+esc(u.name)+'" required>'+
  '<label>Email address</label><input name="email" type="email" autocomplete="email" value="'+esc(u.email||"")+'" placeholder="you@example.com">'+
@@ -4124,7 +4166,7 @@ function viewAccount(){
  '</div></section>';
 }
 function authError(id,msg){var el=$(id);if(el)el.innerHTML='<div class="authmsg" role="alert">'+esc(msg)+'</div>';toast(msg)}
-function bindAccount(){bindPermButtons();
+function bindAccount(){bindPermButtons();bindOtp();
  $$("[data-authmode]").forEach(function(b){b.onclick=function(){state.authMode=b.dataset.authmode;render(true)}});
  $$("[data-authmethod]").forEach(function(b){b.onclick=function(){state.authMethod=b.dataset.authmethod;render(true)}});
  var f=$("#authform");
@@ -4167,7 +4209,7 @@ function bindAccount(){bindPermButtons();
   var dupeE=email?findUserByEmail(email):null,dupeP=phone?findUserByPhone(phone):null;
   if(dupeE&&dupeE.id!==u.id){authError("#profilemsg","Another account on this device already uses this email.");return}
   if(dupeP&&dupeP.id!==u.id){authError("#profilemsg","Another account on this device already uses this phone number.");return}
-  u.name=name;u.email=email;u.phone=phone;u.address=String(fd.get("address")||"").trim();u.pincode=pin;
+  u.name=name;if(email!==u.email)u.emailVerified=false;u.email=email;u.phone=phone;u.address=String(fd.get("address")||"").trim();u.pincode=pin;
   lsSave();toast("Profile saved");render(true);};
  var af=$("#addrform");
  if(af)af.onsubmit=function(e){e.preventDefault();var u=currentUser();if(!u)return;var fd=new FormData(af);
