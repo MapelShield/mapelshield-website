@@ -1048,11 +1048,8 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:#000}
  .voicestop:active,.voicetype:active,.voicebtn:active{transform:none}}
 @media print{.tabbar a svg{box-shadow:none}}
 
-/* ===== Bottom tab bar clearance fix (18 Dec) =====
-   The app toolbar overlays the bottom of the webview and --bottom-padding
-   is not always provided, so guarantee a minimum 72px lift: the whole
-   bubble icon + label sits above the toolbar and stays tappable. */
-:root{--tab-lift:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),72px)}
+/* Bottom tab bar sits at very bottom: only safe-area / host bottom padding lifts it. */
+:root{--tab-lift:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .tabbar{left:10px;right:10px;bottom:calc(var(--tab-lift) + 8px);border:1px solid #E3E3E3;border-radius:24px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
 .tabbar a{min-height:60px;padding:4px 2px;gap:3px;line-height:1.15}
 .tabbar a svg{width:40px;height:40px;flex:none}
@@ -1089,10 +1086,10 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/service/ant">Ant</a><a href="#/service/rodent">Rat &amp; Rodent</a><a href="#/service/general">General Pest</a><a href="#/services">All services</a>
 </nav>
 <p><a class="btn" href="#/quote">Book now</a></p>
-<p class="versionstamp">Version 18 Dec, 4:10 PM audit fix · If this screen stays, tap reload below.</p>
+<p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix · If this screen stays, tap reload below.</p>
 <p><button type="button" class="reloadbtn" onclick="location.reload()">Reload page</button></p>
 </div></main>
-<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 18 Dec, 4:10 PM audit fix</p></div></noscript>
+<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix</p></div></noscript>
 <a class="cartbar" id="cartbar" href="#/checkout" hidden><span id="cartbar-text">1 item added</span><span>View cart →</span></a>
 <nav class="tabbar" aria-label="Main tabs">
 <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
@@ -1107,7 +1104,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <div><h3>Services</h3><p><a href="#/services">All pest control services</a><br><a href="#/service/cockroach">Cockroach control</a><br><a href="#/service/termite-post">Termite treatment</a><br><a href="#/service/bed-bug">Bed bug control</a><br><a href="#/service/rodent">Rat &amp; rodent control</a><br><a href="#/service/amc-home">Annual maintenance</a></p></div>
 <div><h3>Company</h3><p><a href="#/team">Our team</a><br><a href="#/safety">Safety &amp; licensing</a><br><a href="#/faq">FAQ</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/permissions">Permissions</a><br><a href="#/launch">Production &amp; launch plan</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bengaluru" target="_blank" rel="noopener">Bengaluru service area on Maps ↗</a></p></div>
 </div>
-<p class="versionstamp">Version 18 Dec, 4:10 PM audit fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
+<p class="versionstamp">Version 18 Dec, 7:56 PM bottom tabs fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
 <p style="font-size:13px;opacity:.85">MapelShield does not promise guaranteed pest elimination or universal chemical safety. Treatment suitability, product choice, re-entry time and follow-up eligibility are confirmed by the treating professional for your premises. Licence, GSTIN, address and contact details will be published here once issued — nothing on this page invents them.</p>
 </div></footer>
 <div id="toast"></div>
