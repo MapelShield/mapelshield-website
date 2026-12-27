@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mapelshield.github.io/mapelshield-website/sitemap.xml
