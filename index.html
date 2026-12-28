@@ -1086,10 +1086,10 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/service/ant">Ant</a><a href="#/service/rodent">Rat &amp; Rodent</a><a href="#/service/general">General Pest</a><a href="#/services">All services</a>
 </nav>
 <p><a class="btn" href="#/quote">Book now</a></p>
-<p class="versionstamp">Version 28 Dec, 2:45 PM full audit fix · If this screen stays, tap reload below.</p>
+<p class="versionstamp">Version 28 Dec, 4:34 PM loaders pack · If this screen stays, tap reload below.</p>
 <p><button type="button" class="reloadbtn" onclick="location.reload()">Reload page</button></p>
 </div></main>
-<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 28 Dec, 2:45 PM full audit fix</p></div></noscript>
+<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 28 Dec, 4:34 PM loaders pack</p></div></noscript>
 <a class="cartbar" id="cartbar" href="#/checkout" hidden><span id="cartbar-text">1 item added</span><span>View cart →</span></a>
 <nav class="tabbar" aria-label="Main tabs">
 <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
@@ -1104,7 +1104,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <div><h3>Services</h3><p><a href="#/services">All pest control services</a><br><a href="#/service/cockroach">Cockroach control</a><br><a href="#/service/termite-post">Termite treatment</a><br><a href="#/service/bed-bug">Bed bug control</a><br><a href="#/service/rodent">Rat &amp; rodent control</a><br><a href="#/service/amc-home">Annual maintenance</a></p></div>
 <div><h3>Company</h3><p><a href="#/team">Our team</a><br><a href="#/safety">Safety &amp; licensing</a><br><a href="#/faq">FAQ</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/permissions">Permissions</a><br><a href="#/launch">Production &amp; launch plan</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bengaluru" target="_blank" rel="noopener">Bengaluru service area on Maps ↗</a></p></div>
 </div>
-<p class="versionstamp">Version 28 Dec, 2:45 PM full audit fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
+<p class="versionstamp">Version 28 Dec, 4:34 PM loaders pack &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
 <p style="font-size:13px;opacity:.85">MapelShield does not promise guaranteed pest elimination or universal chemical safety. Treatment suitability, product choice and re-entry time are confirmed by the treating professional for your premises. Licence, GSTIN, address and contact details will be published here once issued — nothing on this page invents them.</p>
 </div></footer>
 <div id="toast"></div>
@@ -5184,6 +5184,103 @@ function schedule(){clearTimeout(timer);timer=setTimeout(enhance,60)}
 new MutationObserver(schedule).observe(document.getElementById("app"),{childList:true,subtree:true});
 window.addEventListener("hashchange",function(){skeleton();closeAll();schedule()});
 enhance();
+})();
+</script>
+
+<!-- Loaders pack 28 Dec: skeleton shimmer extended, spinner arc, indeterminate bar, pulse rings -->
+<style>
+.ms-loadbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:500;background:transparent;pointer-events:none;opacity:0;transition:opacity .2s}
+.ms-loadbar.on{opacity:1}
+.ms-loadbar i{display:block;height:100%;width:38%;background:#000;border-radius:0 3px 3px 0;animation:msloadslide 1s ease-in-out infinite}
+@keyframes msloadslide{0%{transform:translateX(-110%)}55%{transform:translateX(165%)}100%{transform:translateX(275%)}}
+.ms-spin{display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:msspin .7s linear infinite;flex:none}
+@keyframes msspin{to{transform:rotate(360deg)}}
+button.ms-loading{opacity:.85;pointer-events:none}
+.ms-skel-inline{position:absolute;left:0;right:0;top:0;z-index:5;background:#fff;padding:6px 2px;pointer-events:none}
+.ms-skel-inline .bar{height:18px;border-radius:8px;background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:msshim 1.1s infinite;margin:12px 0}
+.ms-skel-inline .card2{height:120px;border-radius:18px;background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:msshim 1.1s infinite;margin:14px 0}
+#voiceorbbtn,#voicebtn{position:relative;overflow:visible}
+.ms-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(0,0,0,.4);opacity:0;pointer-events:none}
+.ms-listening .ms-ring{animation:mspulse 1.8s ease-out infinite}
+.ms-listening .ms-ring.r2{animation-delay:.6s}
+.ms-listening .ms-ring.r3{animation-delay:1.2s}
+@keyframes mspulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .ms-loadbar i,.ms-spin,.ms-skel-inline .bar,.ms-skel-inline .card2{animation:none}
+ .ms-loadbar i{width:100%}
+ .ms-listening .ms-ring{animation:none;opacity:0}
+}
+</style>
+<script>
+(function(){
+"use strict";
+/* Indeterminate bar */
+var bar=document.createElement("div");bar.className="ms-loadbar";bar.setAttribute("aria-hidden","true");bar.innerHTML="<i></i>";document.body.appendChild(bar);
+var barTimer=null;
+function startBar(){bar.classList.add("on");clearTimeout(barTimer);barTimer=setTimeout(function(){bar.classList.remove("on")},650)}
+window.addEventListener("hashchange",startBar);
+/* Skeleton shimmer: search + team (route-change skeleton already exists) */
+var skelTimers={};
+function skeletonOver(el,key){
+ if(!el||!el.parentNode)return;
+ var host=el.parentNode;
+ if(getComputedStyle(host).position==="static")host.style.position="relative";
+ var old=host.querySelector(":scope > .ms-skel-inline");if(old)old.remove();
+ var d=document.createElement("div");d.className="ms-skel-inline";d.setAttribute("aria-hidden","true");
+ d.innerHTML='<div class="bar" style="width:55%"></div><div class="card2"></div><div class="bar" style="width:75%"></div>';
+ host.insertBefore(d,el);
+ clearTimeout(skelTimers[key]);
+ skelTimers[key]=setTimeout(function(){d.remove()},420);
+}
+document.addEventListener("input",function(e){
+ var t=e.target;if(!t||!t.id)return;
+ if(t.id==="homesearch"){startBar();skeletonOver(document.getElementById("searchresults"),"home")}
+ else if(t.id==="q"){startBar();skeletonOver(document.getElementById("svcgrid"),"svc")}
+ else if(t.id==="teamq"){startBar();skeletonOver(document.getElementById("teamgrid"),"team")}
+},true);
+document.addEventListener("change",function(e){
+ var t=e.target;if(!t||!t.id)return;
+ if(t.id==="cat"){startBar();skeletonOver(document.getElementById("svcgrid"),"svc")}
+ if(t.id==="teamlang"||t.id==="teamgender"){startBar();skeletonOver(document.getElementById("teamgrid"),"team")}
+},true);
+/* Spinner arc inside async buttons */
+function spinBtn(btn,ms){
+ if(!btn||btn.classList.contains("ms-loading"))return;
+ var html=btn.innerHTML;
+ btn.classList.add("ms-loading");btn.setAttribute("aria-busy","true");
+ btn.innerHTML='<span class="ms-spin" aria-hidden="true"></span>'+html;
+ var wasDisabled=btn.disabled;btn.disabled=true;
+ setTimeout(function(){
+  if(!document.body.contains(btn))return;
+  btn.innerHTML=html;btn.classList.remove("ms-loading");btn.removeAttribute("aria-busy");btn.disabled=wasDisabled;
+ },ms||900);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("#otpsend,#otpverify");
+ if(b&&!b.disabled)spinBtn(b,900);
+});
+document.addEventListener("submit",function(e){
+ var f=e.target;if(!f||!f.id)return;
+ if(["authform","checkoutform","quoteform"].indexOf(f.id)>-1){
+  var btn=f.querySelector('button[type="submit"],button:not([type])');
+  if(btn)spinBtn(btn,1100);
+  startBar();
+ }
+});
+/* Pulse rings around voice orb while listening */
+function addRings(el){
+ if(!el||el.querySelector(".ms-ring"))return;
+ ["r1","r2","r3"].forEach(function(c){var r=document.createElement("span");r.className="ms-ring "+c;r.setAttribute("aria-hidden","true");el.appendChild(r)});
+}
+function syncPulse(){
+ var ov=document.getElementById("voiceoverlay");
+ var st=document.getElementById("voicestatus");
+ var listening=!!(ov&&!ov.hidden&&st&&/listening/i.test(st.textContent||""));
+ [document.getElementById("voiceorbbtn"),document.getElementById("voicebtn")].forEach(function(el){
+  if(!el)return;addRings(el);el.classList.toggle("ms-listening",listening);
+ });
+}
+setInterval(syncPulse,450);syncPulse();
 })();
 </script>
 </body>
