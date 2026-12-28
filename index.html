@@ -1086,10 +1086,10 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/service/ant">Ant</a><a href="#/service/rodent">Rat &amp; Rodent</a><a href="#/service/general">General Pest</a><a href="#/services">All services</a>
 </nav>
 <p><a class="btn" href="#/quote">Book now</a></p>
-<p class="versionstamp">Version 21 Dec, 9:38 PM packages fix · If this screen stays, tap reload below.</p>
+<p class="versionstamp">Version 28 Dec, 2:20 PM components pack · If this screen stays, tap reload below.</p>
 <p><button type="button" class="reloadbtn" onclick="location.reload()">Reload page</button></p>
 </div></main>
-<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 21 Dec, 9:38 PM packages fix</p></div></noscript>
+<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 28 Dec, 2:20 PM components pack</p></div></noscript>
 <a class="cartbar" id="cartbar" href="#/checkout" hidden><span id="cartbar-text">1 item added</span><span>View cart →</span></a>
 <nav class="tabbar" aria-label="Main tabs">
 <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
@@ -1104,7 +1104,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <div><h3>Services</h3><p><a href="#/services">All pest control services</a><br><a href="#/service/cockroach">Cockroach control</a><br><a href="#/service/termite-post">Termite treatment</a><br><a href="#/service/bed-bug">Bed bug control</a><br><a href="#/service/rodent">Rat &amp; rodent control</a><br><a href="#/service/amc-home">Annual maintenance</a></p></div>
 <div><h3>Company</h3><p><a href="#/team">Our team</a><br><a href="#/safety">Safety &amp; licensing</a><br><a href="#/faq">FAQ</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/permissions">Permissions</a><br><a href="#/launch">Production &amp; launch plan</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bengaluru" target="_blank" rel="noopener">Bengaluru service area on Maps ↗</a></p></div>
 </div>
-<p class="versionstamp">Version 21 Dec, 9:38 PM packages fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
+<p class="versionstamp">Version 28 Dec, 2:20 PM components pack &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
 <p style="font-size:13px;opacity:.85">MapelShield does not promise guaranteed pest elimination or universal chemical safety. Treatment suitability, product choice and re-entry time are confirmed by the treating professional for your premises. Licence, GSTIN, address and contact details will be published here once issued — nothing on this page invents them.</p>
 </div></footer>
 <div id="toast"></div>
@@ -4971,6 +4971,218 @@ var __hr=$("#hardreload");if(__hr)__hr.onclick=function(){location.reload()};
 })();
 try{render();window.__msReady=true;}catch(err){window.__msShowError();}
 
+</script>
+<!-- UI components pack 28 Dec: drawer, bottom sheet, modal, stepper, skeleton, toggle, segmented, popover -->
+<style>
+.ms-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:400;opacity:0;pointer-events:none;transition:opacity .25s}
+.ms-backdrop.open{opacity:1;pointer-events:auto}
+.ms-drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;color:#000;z-index:410;transform:translateX(-105%);transition:transform .28s ease;padding:20px;overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,.18);font-weight:400}
+.ms-drawer.open{transform:none}
+.ms-drawer h3{font-weight:400;font-size:22px;margin:4px 0 14px}
+.ms-drawer a{display:block;padding:13px 10px;color:#000;text-decoration:none;border-bottom:1px solid #eee;font-weight:400;font-size:17px}
+.ms-drawer .ms-close,.ms-sheet .ms-close,.ms-modal .ms-close{float:right;border:1px solid #ccc;background:#fff;color:#000;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer;font-weight:400}
+.ms-sheet{position:fixed;left:0;right:0;bottom:0;z-index:410;background:#fff;color:#000;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s ease;max-height:82vh;overflow-y:auto;box-shadow:0 -6px 28px rgba(0,0,0,.2);font-weight:400}
+.ms-sheet.open{transform:none}
+.ms-handle{width:44px;height:5px;border-radius:99px;background:#ccc;margin:4px auto 12px}
+.ms-modalwrap{position:fixed;inset:0;z-index:420;display:none;align-items:center;justify-content:center;padding:18px}
+.ms-modalwrap.open{display:flex}
+.ms-modal{background:#fff;color:#000;border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);font-weight:400}
+.ms-modal h3{font-weight:400;font-size:22px;margin:0 0 10px}
+.ms-modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ms-stepper{display:flex;align-items:flex-start;gap:0;margin:16px 0 20px;padding:0;list-style:none}
+.ms-stepper li{flex:1;text-align:center;position:relative;font-size:12.5px;color:#666;font-weight:400;padding-top:30px}
+.ms-stepper li::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:#ddd}
+.ms-stepper li:first-child::before{left:50%}.ms-stepper li:last-child::before{right:50%}
+.ms-stepper .dot{position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;border:2px solid #bbb;background:#fff;color:#666;display:flex;align-items:center;justify-content:center;font-size:11px;z-index:1}
+.ms-stepper li.done{color:#000}.ms-stepper li.done .dot{background:#000;border-color:#000;color:#fff}
+.ms-stepper li.now{color:#000}.ms-stepper li.now .dot{border-color:#000;color:#000}
+.ms-skel{position:fixed;inset:auto 0 0 0;top:64px;z-index:90;background:#fff;padding:18px;pointer-events:none}
+.ms-skel .bar{height:18px;border-radius:8px;background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:msshim 1.1s infinite;margin:12px 0}
+.ms-skel .card2{height:150px;border-radius:18px;background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:msshim 1.1s infinite;margin:14px 0}
+@keyframes msshim{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.ms-skel .bar,.ms-skel .card2{animation:none}.ms-drawer,.ms-sheet{transition:none}}
+.ms-switch{position:relative;display:inline-block;width:52px;height:30px;flex:none;vertical-align:middle}
+.ms-switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.ms-switch .track{position:absolute;inset:0;border-radius:999px;background:#ddd;transition:background .2s}
+.ms-switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+.ms-switch input:checked + .track{background:#000}
+.ms-switch input:checked + .track::after{left:25px}
+.ms-switch input:focus-visible + .track{outline:2px solid #000;outline-offset:2px}
+label.check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:999px;background:#ddd;position:relative;cursor:pointer;vertical-align:middle;transition:background .2s;flex:none}
+label.check input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+label.check input[type=checkbox]:checked{background:#000}
+label.check input[type=checkbox]:checked::after{left:22px}
+.authtabs,.ceofilter{display:flex!important;background:#f0f0f0;border-radius:999px;padding:4px;gap:4px!important}
+.authtabs button,.ceofilter button{flex:1;border:0!important;border-radius:999px!important;background:transparent!important;color:#000!important;font-weight:400;min-height:44px;cursor:pointer}
+.authtabs button.on,.ceofilter button.on{background:#000!important;color:#fff!important}
+.ms-help{border:1px solid #ccc;background:#fff;color:#000;border-radius:50%;width:26px;height:26px;font-size:14px;cursor:pointer;font-weight:400;vertical-align:middle;margin-left:6px;padding:0}
+.ms-pop{position:fixed;z-index:430;background:#000;color:#fff;border-radius:14px;padding:13px 15px;max-width:min(320px,86vw);font-size:14.5px;line-height:1.45;font-weight:400;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ms-pop[hidden]{display:none}
+.ms-burger{position:fixed;top:14px;right:14px;z-index:150;width:46px;height:46px;border-radius:50%;border:1px solid #ccc;background:#fff;color:#000;font-size:20px;cursor:pointer;font-weight:400;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@media(min-width:861px){.ms-burger{display:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var backdrop=document.createElement("div");backdrop.className="ms-backdrop";document.body.appendChild(backdrop);
+var drawer=document.createElement("aside");drawer.className="ms-drawer";drawer.setAttribute("aria-label","Menu drawer");drawer.setAttribute("aria-hidden","true");
+drawer.innerHTML='<button class="ms-close" aria-label="Close menu">×</button><h3>MapelShield</h3><div class="ms-drawer-links"></div>';
+document.body.appendChild(drawer);
+var sheet=document.createElement("div");sheet.className="ms-sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Choose your area");sheet.setAttribute("aria-hidden","true");
+sheet.innerHTML='<div class="ms-handle"></div><button class="ms-close" aria-label="Close">×</button><div class="ms-sheet-body"></div>';
+document.body.appendChild(sheet);
+var modalWrap=document.createElement("div");modalWrap.className="ms-modalwrap";
+modalWrap.innerHTML='<div class="ms-modal" role="dialog" aria-modal="true"><button class="ms-close" aria-label="Close dialog">×</button><div class="ms-modal-body"></div></div>';
+document.body.appendChild(modalWrap);
+var pop=document.createElement("div");pop.className="ms-pop";pop.hidden=true;pop.setAttribute("role","tooltip");document.body.appendChild(pop);
+function lock(v){document.documentElement.style.overflow=v?"hidden":""}
+function closeAll(){drawer.classList.remove("open");sheet.classList.remove("open");modalWrap.classList.remove("open");backdrop.classList.remove("open");drawer.setAttribute("aria-hidden","true");sheet.setAttribute("aria-hidden","true");lock(false);var mb=document.getElementById("menubtn");if(mb)mb.setAttribute("aria-expanded","false")}
+backdrop.addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAll();pop.hidden=true}});
+drawer.querySelector(".ms-close").onclick=closeAll;
+sheet.querySelector(".ms-close").onclick=closeAll;
+modalWrap.querySelector(".ms-close").onclick=closeAll;
+modalWrap.addEventListener("click",function(e){if(e.target===modalWrap)closeAll()});
+var burger=document.createElement("button");burger.className="ms-burger";burger.type="button";burger.textContent="\u2630";burger.setAttribute("aria-label","Open menu");document.body.appendChild(burger);
+burger.addEventListener("click",function(){buildDrawer();backdrop.classList.add("open");drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");lock(true)});
+/* Drawer from hamburger */
+function buildDrawer(){
+ var box=drawer.querySelector(".ms-drawer-links");box.innerHTML="";
+ document.querySelectorAll("#mainlinks a,.roles a").forEach(function(a){
+  var c=a.cloneNode(true);c.removeAttribute("class");c.addEventListener("click",closeAll);box.appendChild(c);});
+}
+document.addEventListener("click",function(e){
+ var mb=e.target.closest&&e.target.closest("#menubtn");
+ if(mb){e.preventDefault();e.stopPropagation();buildDrawer();backdrop.classList.add("open");drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");mb.setAttribute("aria-expanded","true");lock(true);return}
+},true);
+/* Bottom sheet for area selector */
+document.addEventListener("click",function(e){
+ var ab=e.target.closest&&e.target.closest("#areabtn");
+ if(!ab)return;
+ var panel=document.getElementById("areapanel");if(!panel)return;
+ e.preventDefault();e.stopPropagation();
+ var body=sheet.querySelector(".ms-sheet-body");body.innerHTML="";
+ var clone=panel.cloneNode(true);clone.hidden=false;clone.removeAttribute("id");clone.style.border="0";clone.style.padding="0";clone.style.margin="0";
+ body.appendChild(clone);
+ clone.querySelectorAll("[data-area]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+   var orig=panel.querySelector('[data-area="'+chip.dataset.area+'"]');
+   closeAll();if(orig)orig.click();
+  });});
+ var form=clone.querySelector("form");
+ if(form)form.addEventListener("submit",function(){setTimeout(closeAll,50)});
+ backdrop.classList.add("open");sheet.classList.add("open");sheet.setAttribute("aria-hidden","false");lock(true);
+},true);
+/* swipe down to close sheet */
+var sy=null;
+sheet.addEventListener("touchstart",function(e){sy=e.touches[0].clientY},{passive:true});
+sheet.addEventListener("touchmove",function(e){if(sy!==null&&e.touches[0].clientY-sy>70){closeAll();sy=null}},{passive:true});
+/* Modal: cancel confirm */
+var bypassCancel=false;
+document.addEventListener("click",function(e){
+ var btn=e.target.closest&&e.target.closest('[data-act="cancel"]');
+ if(!btn||bypassCancel)return;
+ e.preventDefault();e.stopPropagation();
+ var body=modalWrap.querySelector(".ms-modal-body");
+ body.innerHTML="<h3>Cancel this booking?</h3><p>Your booking will be cancelled and any refund due will be calculated as shown on your booking.</p>"+
+ '<div class="row"><button class="btn alt" type="button" data-ms="keep">Keep booking</button><button class="btn danger" type="button" data-ms="yes">Yes, cancel</button></div>';
+ backdrop.classList.add("open");modalWrap.classList.add("open");lock(true);
+ body.querySelector('[data-ms="keep"]').onclick=closeAll;
+ body.querySelector('[data-ms="yes"]').onclick=function(){closeAll();bypassCancel=true;btn.click();bypassCancel=false};
+},true);
+/* Modal: rating */
+function enhanceRating(){
+ document.querySelectorAll(".stars:not([data-ms-done])").forEach(function(st){
+  st.dataset.msDone="1";
+  var open=document.createElement("button");open.type="button";open.className="btn small";open.textContent="Rate this service";
+  st.parentNode.insertBefore(open,st);st.style.display="none";
+  open.onclick=function(){
+   var body=modalWrap.querySelector(".ms-modal-body");body.innerHTML="<h3>Rate this service</h3>";
+   st.style.display="";body.appendChild(st);
+   backdrop.classList.add("open");modalWrap.classList.add("open");lock(true);
+   var submit=st.querySelector('[data-act="rate"]');
+   if(submit)submit.addEventListener("click",function(){setTimeout(closeAll,80)},{once:true});
+  };
+ });
+}
+/* Stepper */
+function stepper(){
+ var hash=location.hash||"#/";var step=0;
+ if(/^#\/service\//.test(hash)||hash==="#/services")step=1;
+ else if(hash==="#/quote")step=2;
+ else if(hash==="#/checkout")step=4;
+ else if(hash==="#/thank-you"||/^#\/thank/.test(hash))step=5;
+ document.querySelectorAll(".ms-stepper").forEach(function(n){n.remove()});
+ if(!step)return;
+ var labels=["Service","Details","Slot","Pay","Done"];
+ var ol=document.createElement("ol");ol.className="ms-stepper";ol.setAttribute("aria-label","Booking progress");
+ ol.innerHTML=labels.map(function(l,i){var n=i+1;var cls=n<step?"done":(n===step?"now":"");
+  return '<li class="'+cls+'"'+(n===step?' aria-current="step"':"")+'><span class="dot">'+(n<step?"✓":n)+"</span>"+l+"</li>"}).join("");
+ var app=document.getElementById("app");var wrap=app&&app.querySelector(".wrap");
+ if(wrap)wrap.insertBefore(ol,wrap.firstChild);
+}
+/* Skeleton on route change */
+var skel=null;
+function skeleton(){
+ if(skel)skel.remove();
+ skel=document.createElement("div");skel.className="ms-skel";skel.setAttribute("aria-hidden","true");
+ skel.innerHTML='<div class="bar" style="width:55%"></div><div class="card2"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:65%"></div>';
+ document.body.appendChild(skel);
+ setTimeout(function(){if(skel){skel.remove();skel=null}},320);
+}
+/* Toggle switches on permissions */
+function enhancePerms(){
+ document.querySelectorAll(".permrow:not([data-ms-done])").forEach(function(row){
+  row.dataset.msDone="1";
+  var allow=row.querySelector("[data-perm-allow]");if(!allow)return;
+  var status=row.querySelector("[data-perm-status]");
+  var granted=status&&/allowed|granted|on/i.test(status.textContent);
+  var lab=document.createElement("label");lab.className="ms-switch";lab.setAttribute("aria-label","Toggle permission");
+  lab.innerHTML='<input type="checkbox" '+(granted?"checked":"")+'><span class="track"></span>';
+  var input=lab.querySelector("input");
+  input.addEventListener("change",function(){
+   if(input.checked){allow.click();setTimeout(function(){var st=row.querySelector("[data-perm-status]");input.checked=!!(st&&/allowed|granted/i.test(st.textContent))},600)}
+   else{input.checked=granted;var note=row.querySelector("[data-perm-note]");if(note)note.textContent="To turn this off, use your browser site settings. We cannot switch it off from here."}
+  });
+  var actions=row.querySelector(".permactions");if(actions)actions.insertBefore(lab,actions.firstChild);
+ });
+}
+/* Segmented semantics */
+function enhanceSegmented(){
+ document.querySelectorAll(".authtabs,.ceofilter").forEach(function(g){
+  g.setAttribute("role","tablist");
+  g.querySelectorAll("button").forEach(function(b){b.setAttribute("role","tab");b.setAttribute("aria-selected",b.classList.contains("on")?"true":"false")});
+ });
+}
+/* Popover / tooltip help */
+function showPop(anchor,text){
+ pop.textContent=text;pop.hidden=false;
+ var r=anchor.getBoundingClientRect();
+ pop.style.left=Math.max(10,Math.min(r.left,window.innerWidth-330))+"px";
+ pop.style.top=(r.bottom+8)+"px";
+}
+document.addEventListener("click",function(e){
+ if(!(e.target.closest&&e.target.closest(".ms-help")))pop.hidden=true;
+});
+function helpBtn(text,label){
+ var b=document.createElement("button");b.type="button";b.className="ms-help";b.textContent="?";b.setAttribute("aria-label",label||"Help");
+ b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(pop.hidden)showPop(b,text);else pop.hidden=true});
+ return b;
+}
+function enhanceHelp(){
+ var vb=document.getElementById("voicebtn");
+ if(vb&&!vb.dataset.msHelp){vb.dataset.msHelp="1";vb.parentNode.insertBefore(helpBtn("Tap the orb and speak a pest or service name, like cockroach or bed bug. Search fills itself.","Voice search help"),vb.nextSibling)}
+ document.querySelectorAll("#quotebreak td, #quotebreak th").forEach(function(td){
+  if(/GST/.test(td.textContent)&&!td.dataset.msHelp){td.dataset.msHelp="1";td.appendChild(helpBtn("GST is the tax added on the service price. The full break-up is shown here before you pay, nothing is hidden.","GST help"))}
+ });
+}
+var timer=null;
+function enhance(){enhanceRating();stepper();enhancePerms();enhanceSegmented();enhanceHelp()}
+function schedule(){clearTimeout(timer);timer=setTimeout(enhance,60)}
+new MutationObserver(schedule).observe(document.getElementById("app"),{childList:true,subtree:true});
+window.addEventListener("hashchange",function(){skeleton();closeAll();schedule()});
+enhance();
+})();
 </script>
 </body>
 </html>
