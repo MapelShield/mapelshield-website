@@ -1087,7 +1087,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/services">Services</a><a href="#/quote">Get a quote</a><a href="#/bookings">My bookings</a><a href="#/team">Team</a><a href="#/safety">Safety</a><a href="#/faq">FAQ</a>
 </nav>
 <div class="roles" aria-label="Switch workspace">
-<a href="#/" data-role="customer">Customer</a><a href="#/pro" data-role="pro">Professional</a><a href="#/admin" data-role="admin">Admin</a><a href="#/admin/ceo" data-role="ceo" aria-label="CEO dashboard — Nizam and Sadath">CEO</a>
+<a href="#/" data-role="customer">Customer</a><a href="#/pro" data-role="pro">Professional</a>
 </div>
 </div></header>
 <main id="app" tabindex="-1"><div class="wrap" style="padding-top:22px">
@@ -1099,10 +1099,10 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <a href="#/service/ant">Ant</a><a href="#/service/rodent">Rat &amp; Rodent</a><a href="#/service/general">General Pest</a><a href="#/services">All services</a>
 </nav>
 <p><a class="btn" href="#/quote">Book now</a></p>
-<p class="versionstamp">Version 1 Jan, 2:18 PM Google SEO fix · If this screen stays, tap reload below.</p>
+<p class="versionstamp">Version 1 Jan, 3:45 PM security fix · If this screen stays, tap reload below.</p>
 <p><button type="button" class="reloadbtn" onclick="location.reload()">Reload page</button></p>
 </div></main>
-<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 1 Jan, 2:18 PM Google SEO fix</p></div></noscript>
+<noscript><div class="wrap" style="padding:20px 18px"><p>MapelShield Pest Control, Bengaluru. This booking page needs JavaScript — please enable it, or reload.</p><p><a href="#/services">All pest control services</a></p><p class="versionstamp">Version 1 Jan, 3:45 PM security fix</p></div></noscript>
 <a class="cartbar" id="cartbar" href="#/checkout" hidden><span id="cartbar-text">1 item added</span><span>View cart →</span></a>
 <nav class="tabbar" aria-label="Main tabs">
 <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
@@ -1117,7 +1117,7 @@ body.has-cart{padding-bottom:calc(var(--tab-lift) + 196px)}
 <div><h3>Services</h3><p><a href="#/services">All pest control services</a><br><a href="#/service/cockroach">Cockroach control</a><br><a href="#/service/termite-post">Termite treatment</a><br><a href="#/service/bed-bug">Bed bug control</a><br><a href="#/service/rodent">Rat &amp; rodent control</a><br><a href="#/service/amc-home">Annual maintenance</a></p></div>
 <div><h3>Company</h3><p><a href="#/team">Our team</a><br><a href="#/safety">Safety &amp; licensing</a><br><a href="#/faq">FAQ</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/permissions">Permissions</a><br><a href="#/launch">Production &amp; launch plan</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bengaluru" target="_blank" rel="noopener">Bengaluru service area on Maps ↗</a></p></div>
 </div>
-<p class="versionstamp">Version 1 Jan, 2:18 PM Google SEO fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
+<p class="versionstamp">Version 1 Jan, 3:45 PM security fix &nbsp; <button type="button" class="reloadbtn" id="hardreload">Reload page</button></p>
 <p style="font-size:13px;opacity:.85">MapelShield does not promise guaranteed pest elimination or universal chemical safety. Treatment suitability, product choice and re-entry time are confirmed by the treating professional for your premises. Licence, GSTIN, address and contact details will be published here once issued — nothing on this page invents them.</p>
 </div></footer>
 <div id="toast"></div>
@@ -1665,7 +1665,7 @@ function viewHome(){
  '<div class="areapanel" id="areapanel" hidden><h3>Where in Bengaluru?</h3><p class="mut" style="margin:4px 0 0">Enter your PIN code or pick a launch area. Prices and slots stay the same — this just checks we serve you.</p>'+
  '<form id="areapinform" class="row" style="margin-top:12px"><input id="areapin" inputmode="numeric" maxlength="6" placeholder="PIN code — e.g. 560034" aria-label="PIN code" style="flex:1;min-width:0"><button class="btn" type="submit">Check</button></form><p id="areamsg" aria-live="polite" style="margin:8px 0 0"></p>'+
  '<div class="areachips">'+zonePins.map(function(pin){return '<button type="button" data-area="'+pin+'" class="'+(state.areaPin===pin?"on":"")+'">'+esc(ZONES[pin])+" · "+pin+"</button>"}).join("")+'</div></div>'+
- '<div class="searchstick"><div class="searchpill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="homesearch" type="text" inputmode="search" placeholder="Search for a service" aria-label="Search for a service" autocomplete="off"><button type="button" class="searchclear" id="searchclear" aria-label="Clear search" hidden>×</button><button type="button" class="voicebtn" id="voicebtn" aria-label="Voice search — tap and speak" aria-haspopup="dialog" title="Voice search"><span class="fluid-glass-gradient fluid-agent-orb voiceorbhost" id="voiceorbmini" data-shape="circle" data-state="idle" role="img" aria-label="AI assistant: Ready to talk"></span></button></div>'+
+ '<div class="searchstick"><div class="searchpill"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="homesearch" type="text" inputmode="search" maxlength="80" placeholder="Search for a service" aria-label="Search for a service" autocomplete="off"><button type="button" class="searchclear" id="searchclear" aria-label="Clear search" hidden>×</button><button type="button" class="voicebtn" id="voicebtn" aria-label="Voice search — tap and speak" aria-haspopup="dialog" title="Voice search"><span class="fluid-glass-gradient fluid-agent-orb voiceorbhost" id="voiceorbmini" data-shape="circle" data-state="idle" role="img" aria-label="AI assistant: Ready to talk"></span></button></div>'+
  '<div class="searchresults" id="searchresults" hidden></div></div>'+
  '<nav class="catgrid" aria-label="Pest categories">'+
  catItem("Cockroach","#/service/cockroach","cockroach")+
@@ -3946,7 +3946,7 @@ var VOICE_KEYWORDS=[
  [/office|ऑफिस/i,"office"],
  [/amc|annual|सालाना/i,"amc"]];
 function voiceSearchQuery(text){
- var clean=String(text||"").trim();
+ var clean=cleanText(text||"",80);
  for(var i=0;i<VOICE_KEYWORDS.length;i++)
   if(VOICE_KEYWORDS[i][0].test(clean))return VOICE_KEYWORDS[i][1];
  return clean.replace(/^(please\s+)?(search\s+(for\s+)?|find\s+|show\s+(me\s+)?)/i,"")
@@ -4064,7 +4064,7 @@ function bindHome(){
  bindAddButtons(document);
  /* services page search/filter (same binder) */
  if($("#q")&&$("#svcgrid")){
-  function filter(){var q=($("#q").value||"").toLowerCase(),c=$("#cat").value;
+  function filter(){var q=cleanText($("#q").value||"",80).toLowerCase(),c=$("#cat").value;
    var list=SERVICES.filter(function(s){return (c==="All"||s.cat===c)&&((s.name+" "+s.pest+" "+s.cat+" "+(s.kw||"")).toLowerCase().indexOf(q)>-1)});
    $("#svcgrid").innerHTML=list.length?list.map(serviceCard).join(""):'<div class="card"><h3>No match</h3><p class="mut">Try “cockroach”, “termite” or “mosquito” — or <a href="#/quote">describe it in the quote form</a>.</p></div>';
    bindAddButtons($("#svcgrid"));}
@@ -4080,20 +4080,20 @@ function bindHome(){
  $$("[data-area]").forEach(function(b){b.onclick=function(){setArea(b.dataset.area);panel.hidden=true;
   areabtn.setAttribute("aria-expanded","false");toast("✓ We serve "+ZONES[b.dataset.area]+" ("+b.dataset.area+")");}});
  var apf=$("#areapinform");
- if(apf)apf.onsubmit=function(e){e.preventDefault();var p=$("#areapin").value.trim();
+ if(apf)apf.onsubmit=function(e){e.preventDefault();var p=$("#areapin").value.trim().replace(/[^0-9]/g,"").slice(0,6);$("#areapin").value=p;
   if(ZONES[p]){setArea(p);$("#areamsg").innerHTML="<strong>✓ We serve "+esc(ZONES[p])+" ("+p+").</strong>";
    setTimeout(function(){panel.hidden=true;areabtn.setAttribute("aria-expanded","false")},700);}
   else $("#areamsg").innerHTML=p.length===6?"<strong>"+esc(p)+" is not in our launch zones yet.</strong> Pick a nearby area below.":"Please enter a 6-digit PIN code.";};
  /* sticky search filters services live */
  var input=$("#homesearch"),results=$("#searchresults"),clear=$("#searchclear");
- if(input)input.oninput=function(){var q=input.value.trim().toLowerCase();
+ if(input)input.oninput=function(){if(input.value.length>80)input.value=input.value.slice(0,80);var q=cleanText(input.value,80).trim().toLowerCase();
   clear.hidden=!q;
   if(!q){results.hidden=true;results.innerHTML="";return}
   var list=SERVICES.filter(function(s){return (s.name+" "+s.pest+" "+s.cat+" "+(s.kw||"")).toLowerCase().indexOf(q)>-1}).slice(0,6);
   results.hidden=false;
   results.innerHTML=list.length?list.map(function(s){
    return '<div class="searchrow"><span class="sicon">'+photoImg(s.id)+'</span><a class="smeta" href="#/service/'+s.id+'" style="color:#000;text-decoration:none">'+esc(s.name)+'<span>Starts at '+inr(s.base)+'</span></a><button type="button" class="addbtn" data-add="'+s.id+'" aria-label="Add '+esc(s.name)+' to cart">Add</button></div>'}).join("")
-   :'<div class="searchrow"><span class="smeta">No service matches “'+esc(input.value.trim())+'”<span>Try cockroach, termite, rat or mosquito</span></span></div>';
+   :'<div class="searchrow"><span class="smeta">No service matches “'+esc(cleanText(input.value,80).trim())+'”<span>Try cockroach, termite, rat or mosquito</span></span></div>';
   bindAddButtons(results);};
  if(clear)clear.onclick=function(){input.value="";input.oninput();input.focus()};
  bindVoiceSearch(input);
@@ -4315,8 +4315,6 @@ function viewAccount(){
  '</div>'+
  '<h3 style="margin-top:26px">Workspaces</h3><div class="searchresults" style="margin:0">'+
  link("#/pro","Professional workspace","Jobs, checklist, chemical records & earnings")+
- link("#/admin","Admin dashboard","Dispatch, pricing, coupons & PIN codes")+
- link("#/admin/ceo","CEO dashboard — Nizam / Sadath","Executive view of the whole business")+
  link("#/launch","Production & launch plan","Credentials and checklist for going live")+
  '</div>'+
  (state.notifications.length?'<div class="card" style="margin-top:18px"><h3>Notifications</h3>'+state.notifications.slice(0,6).map(function(n){return "<p>• "+esc(n.t)+' <span class="mut">('+esc(n.at)+")</span></p>"}).join("")+"</div>":"")+
@@ -4381,7 +4379,7 @@ function bindAccount(){bindPermButtons();bindOtp();bindGoogle();
   u.addresses=(u.addresses||[]).filter(function(a){return a.id!==b.dataset.deladdr});
   lsSave();toast("Address deleted");render(true);};});
 }
-function viewServices(){return crumbs([["Services"]])+'<section><div class="wrap"><h2>Complete pest control catalogue</h2><p class="mut">Residential, specialised, termite, commercial and annual maintenance — configurable by property type, area, rooms, variant and add-ons.</p><div class="toolbar"><input id="q" type="search" placeholder="Search services…" aria-label="Search services"><select id="cat" aria-label="Category"><option>All</option><option>Residential</option><option>Specialised</option><option>Termite</option><option>Commercial</option><option>AMC</option></select></div><div class="grid g3" id="svcgrid">'+SERVICES.map(serviceCard).join("")+'</div></div></section>'}
+function viewServices(){return crumbs([["Services"]])+'<section><div class="wrap"><h2>Complete pest control catalogue</h2><p class="mut">Residential, specialised, termite, commercial and annual maintenance — configurable by property type, area, rooms, variant and add-ons.</p><div class="toolbar"><input id="q" type="search" maxlength="80" placeholder="Search services…" aria-label="Search services"><select id="cat" aria-label="Category"><option>All</option><option>Residential</option><option>Specialised</option><option>Termite</option><option>Commercial</option><option>AMC</option></select></div><div class="grid g3" id="svcgrid">'+SERVICES.map(serviceCard).join("")+'</div></div></section>'}
 function packageTablesHTML(id){
  function tbl(title,head,rows){return '<h3 style="margin-top:22px">'+title+'</h3><table class="kv amt pkg"><tr><th>'+head+'</th><th style="text-align:right">Empty kitchen</th><th style="text-align:right">With kitchen-emptying</th></tr>'+rows+'</table>'}
  function row(label,a,b){return '<tr><td>'+label+'</td><td style="text-align:right"><strong>'+(a==null?"—":inr(a))+'</strong></td><td style="text-align:right"><strong>'+(b==null?"—":inr(b))+'</strong></td></tr>'}
@@ -4886,13 +4884,13 @@ function viewTeam(){var langs=teamLanguages(),female=teamGenderCount("Female"),m
  '<ul style="line-height:2;margin:8px 0 16px"><li>PPE worn — gloves, mask and goggles</li><li>Product label and safety data checked</li><li>Your consent confirmed</li><li>Food, utensils and pets secured</li><li>Re-entry guidance explained</li></ul>'+
  '<a class="btn" href="#/quote">Book a visit</a></div></div>'+
  '<h2 style="margin-top:44px">Our professionals</h2>'+
- '<div class="toolbar"><input id="teamq" type="search" placeholder="Search by name, language or Female / Male…" aria-label="Search team by name, language or female or male"><select id="teamgender" aria-label="Filter team by female or male"><option value="">All — Female &amp; Male ('+TEAM.length+')</option><option value="Female">Female ('+female+')</option><option value="Male">Male ('+male+')</option></select><select id="teamlang" aria-label="Filter team by language"><option value="">All languages</option>'+langs.map(function(l){return '<option value="'+esc(l)+'">'+esc(l)+'</option>'}).join("")+'</select></div>'+
+ '<div class="toolbar"><input id="teamq" type="search" maxlength="80" placeholder="Search by name, language or Female / Male…" aria-label="Search team by name, language or female or male"><select id="teamgender" aria-label="Filter team by female or male"><option value="">All — Female &amp; Male ('+TEAM.length+')</option><option value="Female">Female ('+female+')</option><option value="Male">Male ('+male+')</option></select><select id="teamlang" aria-label="Filter team by language"><option value="">All languages</option>'+langs.map(function(l){return '<option value="'+esc(l)+'">'+esc(l)+'</option>'}).join("")+'</select></div>'+
  '<p class="mut" id="teamcount" aria-live="polite">Showing '+TEAM.length+' of '+TEAM.length+' professionals</p>'+
  '<div class="teamgrid" id="teamgrid">'+TEAM.map(teamCard).join("")+'</div>'+
  '<p class="mut" style="margin-top:16px;font-size:13.5px">Height, languages and jobs completed as supplied by MapelShield. Star ratings appear only when a customer rates a completed booking in this app — “No ratings yet” means nobody has rated that professional yet. No certifications are claimed.</p>'+
  '</div></section>';}
 function bindTeam(){var q=$("#teamq"),sel=$("#teamlang"),gen=$("#teamgender");if(!q||!sel||!gen)return;
- function apply(){var query=(q.value||"").trim().toLowerCase(),lang=sel.value,gender=gen.value;
+ function apply(){var query=cleanText(q.value||"",80).trim().toLowerCase(),lang=sel.value,gender=gen.value;
   var list=TEAM.map(function(t,i){return{t:t,i:i}}).filter(function(x){return(!gender||x.t.gender===gender)&&(!lang||x.t.languages.indexOf(lang)>-1)&&(!query||x.t.name.toLowerCase().indexOf(query)>-1||x.t.gender.toLowerCase().indexOf(query)>-1||x.t.languages.join(" ").toLowerCase().indexOf(query)>-1)});
   $("#teamgrid").innerHTML=list.length?list.map(function(x){return teamCard(x.t,x.i)}).join(""):'<div class="card"><h3>No match</h3><p class="mut">Try another name, Female / Male, or language.</p></div>';
   $("#teamcount").textContent="Showing "+list.length+" of "+TEAM.length+" professionals"+(gender?" — "+gender.toLowerCase():"")+(lang?" who speak "+lang:"");}
@@ -5058,7 +5056,7 @@ function render(keepScroll){
  var keepY=window.scrollY;
  var hash=location.hash||"#/",parts=hash.replace(/^#\//,"").split("?"),path=parts[0],qs=new URLSearchParams(parts[1]||"");
  var seg=path.split("/"),html="",bind=null,title="MapelShield Pest Control — Bengaluru";
- if(path==="admin/ceo")state.role="ceo";else if(path==="admin")state.role="admin";else if(path==="pro")state.role="pro";
+ if(path==="pro")state.role="pro";else if(path==="")state.role="customer";
  if(path==="" ){html=viewHome();bind=bindHome}
  else if(path==="services"){html=viewServices();bind=bindHome;title="Pest Control Services in Bengaluru — MapelShield"}
  else if(seg[0]==="service"&&seg[1]){html=viewService(seg[1]);bind=function(){bindAddButtons(document)};var s=svc(seg[1]);title=(s?s.name+" in Bengaluru":"Service")+" — MapelShield"}
@@ -5068,10 +5066,7 @@ function render(keepScroll){
  else if(path==="bookings"){html=viewBookings();bind=bindBookings;title="My Bookings — MapelShield"}
  else if(path==="pro"&&!adminUnlocked()){html=viewAdminGate(path);bind=function(){bindAdminGate(path)};title="Admin passcode — MapelShield"}
  else if(path==="pro"){html=viewPro();bind=bindPro;title="Professional Workspace — MapelShield"}
- else if(path==="admin"&&!adminUnlocked()){html=viewAdminGate(path);bind=function(){bindAdminGate(path)};title="Admin passcode — MapelShield"}
- else if(path==="admin"){html=viewAdmin();bind=bindAdmin;title="Admin Dashboard — MapelShield"}
- else if(path==="admin/ceo"&&!adminUnlocked()){html=viewAdminGate(path);bind=function(){bindAdminGate(path)};title="Admin passcode — MapelShield"}
- else if(path==="admin/ceo"){html=viewCEO();bind=bindCEO;title="CEO Dashboard — Nizam / Sadath · MapelShield"}
+ else if(seg[0]==="admin"){html=view404();title="404 — MapelShield Pest Control"} /* Admin/CEO removed from public site 1 Jan 2027 — guessing #/admin reaches nothing */
  else if(seg[0]==="certificate"){html=viewCertificate(seg[1]);title="Pest Treatment Certificate — MapelShield"}
  else if(seg[0]==="invoice"){html=viewInvoice(seg[1]);title="Invoice — MapelShield"}
  else if(path==="team"){html=viewTeam();bind=bindTeam;title="Our Team — MapelShield Pest Control"}
@@ -5091,7 +5086,7 @@ var menubtn=$("#menubtn");function closeMenu(){var n=document.querySelector(".na
 if(menubtn)menubtn.onclick=function(){var n=document.querySelector(".nav");var open=n.classList.toggle("open");menubtn.setAttribute("aria-expanded",open?"true":"false")};
 $$("#mainlinks a").forEach(function(a){a.addEventListener("click",closeMenu)});
 $$(".roles a").forEach(function(b){b.onclick=function(e){e.preventDefault();closeMenu();state.role=b.dataset.role;
- var h=b.dataset.role==="pro"?"#/pro":b.dataset.role==="admin"?"#/admin":b.dataset.role==="ceo"?"#/admin/ceo":"#/";
+ var h=b.dataset.role==="pro"?"#/pro":"#/";
  if(location.hash===h)render();else location.hash=h;};});
 window.addEventListener("scroll",function(){var el=document.querySelector(".stickycta");if(el)el.classList.toggle("show",window.scrollY>620)},{passive:true});
 document.addEventListener("click",function(e){
@@ -5099,7 +5094,7 @@ document.addEventListener("click",function(e){
  if(a&&a.getAttribute("href")===(location.hash||"#/")){e.preventDefault();closeMenu();render();return;}
  if(!(e.target.closest&&e.target.closest(".searchstick"))){var sr=$("#searchresults");if(sr&&!sr.hidden){sr.hidden=true;sr.innerHTML="";}}});
 window.addEventListener("hashchange",function(){
- var h=location.hash;if(h==="#/pro")state.role="pro";else if(h==="#/admin")state.role="admin";else if(h==="#/admin/ceo")state.role="ceo";else if(h==="#/"||h==="")state.role="customer";
+ var h=location.hash;if(h==="#/pro")state.role="pro";else if(h==="#/"||h==="")state.role="customer";
  try{render();}catch(err){window.__msReady=false;window.__msShowError();}});
 var __hr=$("#hardreload");if(__hr)__hr.onclick=function(){location.reload()};
 /* Touch-first tap handling for phone webviews: a short, still touch on a
